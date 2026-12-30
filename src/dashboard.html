@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tesla &amp; GameStop | Price and revenue</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f3f6f9;
+        color: #142d47;
+        font:
+          15px/1.5 Arial,
+          sans-serif;
+      }
+      main {
+        max-width: 1300px;
+        margin: auto;
+        padding: 32px 4%;
+      }
+      header,
+      .top,
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      header {
+        margin-bottom: 20px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font:
+          600 clamp(27px, 3.2vw, 44px)/1.13 Georgia,
+          serif;
+        letter-spacing: -0.03em;
+        margin: 5px 0 8px;
+      }
+      h2 {
+        font-size: 23px;
+        letter-spacing: -0.5px;
+      }
+      small {
+        font-size: 11px;
+        font-weight: bold;
+        letter-spacing: 0.14em;
+        color: #087168;
+      }
+      p,
+      footer {
+        color: #4c6278;
+        font-size: 14px;
+      }
+      section {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+      article {
+        min-width: 0;
+        background: white;
+        border: 1px solid #dae3ec;
+        border-radius: 14px;
+        padding: 18px 20px 16px;
+        display: flex;
+        flex-direction: column;
+      }
+      nav {
+        gap: 4px;
+        background: #e2e9f1;
+        border-radius: 9px;
+        padding: 4px;
+      }
+      button {
+        border: 0;
+        background: transparent;
+        padding: 10px 13px;
+        color: #334d65;
+        font-weight: 600;
+        cursor: pointer;
+        border-radius: 6px;
+      }
+      button[aria-pressed="true"] {
+        background: #183550;
+        color: #fff;
+      }
+      button:focus-visible {
+        outline: 3px solid #4197cd;
+      }
+      .top {
+        padding-bottom: 12px;
+        border-bottom: 1px solid #e7ecf2;
+        margin-bottom: 9px;
+      }
+      .ticker {
+        display: inline-block;
+        vertical-align: middle;
+        background: #edf2f7;
+        padding: 3px 7px;
+        font: bold 12px/1.5 monospace;
+        color: #36526d;
+        border-radius: 4px;
+        letter-spacing: 1px;
+      }
+      .tip {
+        font-size: 14px;
+        color: #304a61;
+        border-top: 1px solid #e6edf3;
+        margin-top: 6px;
+        padding-top: 14px;
+      }
+      .price {
+        text-align: right;
+        font-size: 20px;
+        font-weight: bold;
+      }
+      .price span {
+        display: block;
+        font-size: 11px;
+        color: #52697e;
+        font-weight: 400;
+      }
+      footer {
+        padding: 16px 0 5px;
+        font-size: 13px;
+      }
+      a {
+        color: #1e577b;
+      }
+      footer div + div {
+        margin-top: 5px;
+      }
+      .shade {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        border: 1px solid #ddcfad;
+        border-radius: 2px;
+        background: #f4f1e9;
+        vertical-align: -1px;
+        margin-right: 4px;
+      }
+      @media (max-width: 850px) {
+        section {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        article {
+          padding: 14px 10px;
+        }
+        main {
+          padding: 22px 3%;
+        }
+        h2 {
+          font-size: 20px;
+        }
+        button {
+          padding: 10px;
+        }
+        .price {
+          font-size: 18px;
+        }
+      }
+    </style>
+    <script>
+      /* PLOTLY_BUNDLE */
+    </script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <small>HISTORICAL STOCK ANALYSIS &nbsp; / &nbsp; JUNE 2021</small>
+          <h1>Share price and quarterly revenue</h1>
+          <p>Hover or tap for values. Each chart has its own vertical scale.</p>
+        </div>
+        <nav aria-label="Chart period">
+          <button data-start="2002-01-01" aria-pressed="false">
+            Full history</button
+          ><button data-start="2018-01-01" aria-pressed="true">2018–21</button
+          ><button data-start="2020-01-01" aria-pressed="false">2020–21</button>
+        </nav>
+      </header>
+      <section>
+        <article>
+          <div class="top">
+            <h2>Tesla <span class="ticker">TSLA</span></h2>
+            <div class="price">$205.90<span>Close on 14 Jun 2021</span></div>
+          </div>
+          <div
+            id="TSLA"
+            role="img"
+            aria-label="Tesla adjusted share price and quarterly revenue charts"
+          ></div>
+          <p class="tip">
+            <b>Tesla’s revenue roughly tripled</b> from $3.41 billion in the
+            first quarter of 2018 to $10.39 billion in the first quarter of
+            2021. Its share price rose fastest in 2020.
+          </p>
+        </article>
+        <article>
+          <div class="top">
+            <h2>GameStop <span class="ticker">GME</span></h2>
+            <div class="price">$57.36<span>Close on 14 Jun 2021</span></div>
+          </div>
+          <div
+            id="GME"
+            role="img"
+            aria-label="GameStop adjusted share price and quarterly revenue charts"
+          ></div>
+          <p class="tip">
+            <b>GameStop closed at $86.88 on 27 January 2021</b>, up from $4.71
+            at the end of 2020. The revenue table ends in April 2020, so it
+            cannot explain the January spike.
+          </p>
+        </article>
+      </section>
+      <footer>
+        <div>
+          <span class="shade"></span>Shading marks the gap after GameStop’s last
+          reported quarter in this dataset. Missing quarters are left blank.
+        </div>
+        <div>
+          Adjusted daily closes from Yahoo Finance via yfinance through 14 June
+          2021. Quarterly revenue from the IBM course tables for
+          <a
+            href="https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBMDeveloperSkillsNetwork-PY0220EN-SkillsNetwork/labs/project/revenue.htm"
+            >Tesla</a
+          >
+          and
+          <a
+            href="https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBMDeveloperSkillsNetwork-PY0220EN-SkillsNetwork/labs/project/stock.html"
+            >GameStop</a
+          >
+          through 30 April 2021 where available.
+        </div>
+      </footer>
+    </main>
+    <script>
+      const charts = { TSLA: __TSLA__, GME: __GME__ };
+      const buttons = [...document.querySelectorAll("button[data-start]")];
+      function render(start) {
+        for (const [id, chart] of Object.entries(charts)) {
+          const full = start === "2002-01-01",
+            left = full && id === "TSLA" ? "2009-04-01" : start;
+          const layout = structuredClone(chart.layout);
+          for (const ax of [layout.xaxis, layout.xaxis2]) {
+            ax.range = [left, "2021-07-01"];
+            ax.tickformat = full ? "%Y" : "%b ’%y";
+            ax.nticks = window.innerWidth < 500 ? 4 : 6;
+          }
+          const data = chart.data.map((trace) => {
+            const i = trace.x.findIndex((x) => x >= left);
+            return { ...trace, x: trace.x.slice(i), y: trace.y.slice(i) };
+          });
+          Plotly.react(id, data, layout, {
+            displayModeBar: false,
+            responsive: true,
+            scrollZoom: false,
+          });
+        }
+      }
+      buttons.forEach(
+        (b) =>
+          (b.onclick = () => {
+            buttons.forEach((x) =>
+              x.setAttribute("aria-pressed", String(x === b)),
+            );
+            render(b.dataset.start);
+          }),
+      );
+      render(buttons[1].dataset.start);
+    </script>
+  </body>
+</html>
